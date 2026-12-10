@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internship Search</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="logo">Intern<span>Finder</span></div>
+
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="index.html" class="active">Internships</a>
+            <a href="../page3/index.html">My Applications</a>
+        </nav>
+    </header>
+
+    <!-- Page Heading -->
+    <section class="hero">
+        <h1>Find Your Perfect Internship</h1>
+        <p>Discover opportunities that match your skills and career goals.</p>
+    </section>
+
+    <!-- Search Section -->
+    <main class="container">
+
+        <div class="search-box">
+            <input type="text" id="searchInput"
+                placeholder="Search by role, company or keyword...">
+            <button id="searchBtn">Search</button>
+        </div>
+
+        <div class="content">
+
+            <!-- Filters -->
+            <aside class="filters">
+                <div class="filter-heading">
+                    <h2>Filters</h2>
+                    <button id="resetBtn" class="reset">Reset</button>
+                </div>
+
+                <div class="filter-group">
+                    <label for="roleFilter">Job Role</label>
+                    <select id="roleFilter">
+                        <option value="">All Roles</option>
+                        <option value="Web Developer">Web Developer</option>
+                        <option value="Java Developer">Java Developer</option>
+                        <option value="Python Developer">Python Developer</option>
+                        <option value="Frontend Developer">Frontend Developer</option>
+                        <option value="Data Analyst">Data Analyst</option>
+                        <option value="UI/UX Designer">UI/UX Designer</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="locationFilter">Location</label>
+                    <select id="locationFilter">
+                        <option value="">All Locations</option>
+                        <option value="Bengaluru">Bengaluru</option>
+                        <option value="Mumbai">Mumbai</option>
+                        <option value="Hyderabad">Hyderabad</option>
+                        <option value="Pune">Pune</option>
+                        <option value="Delhi">Delhi</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="skillFilter">Skills</label>
+                    <select id="skillFilter">
+                        <option value="">All Skills</option>
+                        <option value="HTML">HTML</option>
+                        <option value="CSS">CSS</option>
+                        <option value="JavaScript">JavaScript</option>
+                        <option value="React">React</option>
+                        <option value="Python">Python</option>
+                        <option value="Java">Java</option>
+                        <option value="SQL">SQL</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="modeFilter">Work Mode</label>
+                    <select id="modeFilter">
+                        <option value="">All Work Modes</option>
+                        <option value="Remote">Remote</option>
+                        <option value="On-site">On-site</option>
+                        <option value="Hybrid">Hybrid</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="durationFilter">Duration</label>
+                    <select id="durationFilter">
+                        <option value="">Any Duration</option>
+                        <option value="1">1 Month</option>
+                        <option value="2">2 Months</option>
+                        <option value="3">3 Months</option>
+                        <option value="6">6 Months</option>
+                    </select>
+                </div>
+
+                <button id="applyBtn" class="apply-btn">
+                    Apply Filters
+                </button>
+            </aside>
+
+            <!-- Internship Results -->
+            <section class="results">
+                <div class="results-header">
+                    <div>
+                        <h2>Available Internships</h2>
+                        <p id="resultCount">Loading internships...</p>
+                    </div>
+
+                    <select id="sortFilter" class="sort">
+                        <option value="default">Sort: Recommended</option>
+                        <option value="stipend">Highest Stipend</option>
+                        <option value="duration">Shortest Duration</option>
+                    </select>
+                </div>
+
+                <div id="internshipList" class="internship-list"></div>
+
+                <div id="noResults" class="no-results" hidden>
+                    <h3>No internships found!</h3>
+                    <p>Try changing your search or filters.</p>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Internship Details Modal -->
+    <div id="detailsModal" class="modal" hidden>
+        <div class="modal-content">
+            <button class="close-btn" id="closeModal">&times;</button>
+            <div id="modalDetails"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 InternFinder | Internship Search & Ranking System</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

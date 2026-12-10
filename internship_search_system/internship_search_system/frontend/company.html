@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Dashboard - Internship Portal</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body data-role="company">
+
+    <header class="dashboard-header">
+        <h1>Company Dashboard</h1>
+        <button onclick="logout()">Logout</button>
+    </header>
+
+    <main class="dashboard-container">
+
+        <h2>Welcome, Recruiter!</h2>
+        <p>Manage your internships and student applications here.</p>
+
+        <section class="dashboard-cards">
+
+            <div class="dashboard-card">
+                <h3>Post Internships</h3>
+                <p>Create and publish new internship opportunities.</p>
+                <button onclick="showInternshipForm()">Post Now</button>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>View Applications</h3>
+                <p>View applications submitted by students.</p>
+                <button onclick="document.getElementById('companyApplications').scrollIntoView({behavior:'smooth'})">
+                    View Applications
+                </button>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Manage Applications</h3>
+                <p>Review and manage student applications.</p>
+                <button onclick="document.getElementById('companyApplications').scrollIntoView({behavior:'smooth'})">
+                    Manage
+                </button>
+            </div>
+
+        </section>
+
+        <!-- POST INTERNSHIP FORM -->
+        <section class="applications-section" id="postInternshipSection" style="display:none;">
+
+            <h2>Post a New Internship</h2>
+
+            <form id="internshipForm">
+
+                <label>Internship Title</label>
+                <input type="text" id="internshipTitle" required>
+
+                <label>Company Name</label>
+                <input type="text" id="companyName" required>
+
+                <label>Location</label>
+                <input type="text" id="internshipLocation" required>
+
+                <label>Required Skills</label>
+                <input type="text" id="internshipSkills" placeholder="HTML, CSS, Python" required>
+
+                <label>Duration</label>
+                <input type="text" id="internshipDuration" placeholder="3 Months" required>
+
+                <label>Work Mode</label>
+                <select id="internshipMode" required>
+                    <option value="">Select Work Mode</option>
+                    <option value="Remote">Remote</option>
+                    <option value="On-site">On-site</option>
+                    <option value="Hybrid">Hybrid</option>
+                </select>
+
+                <label>Description</label>
+                <textarea id="internshipDescription" required></textarea>
+
+                <button type="submit">Publish Internship</button>
+
+            </form>
+
+            <p id="internshipMessage"></p>
+
+        </section>
+
+        <!-- STUDENT APPLICATIONS -->
+        <section class="applications-section">
+
+            <h2>Student Applications</h2>
+
+            <div id="companyApplications">
+                Loading applications...
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="dashboard.js"></script>
+
+</body>
+</html>

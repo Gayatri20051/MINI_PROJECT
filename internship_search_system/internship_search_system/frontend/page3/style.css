@@ -1,0 +1,314 @@
+
+/* GENERAL RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: #f4f6fb;
+    color: #26334d;
+}
+
+/* NAVIGATION BAR */
+header {
+    background: #243b67;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.logo h2 {
+    font-size: 24px;
+    letter-spacing: 0.5px;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+    color: #ffd166;
+}
+
+/* MAIN CONTAINER */
+.container {
+    width: 86%;
+    max-width: 1200px;
+    margin: 45px auto;
+}
+
+/* PAGE HEADING */
+.page-heading {
+    margin-bottom: 35px;
+}
+
+.page-heading h1 {
+    font-size: 32px;
+    color: #243b67;
+    margin-bottom: 10px;
+}
+
+.page-heading p {
+    color: #777;
+    font-size: 16px;
+}
+
+/* STATISTICS CARDS */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    margin-bottom: 40px;
+}
+
+.card {
+    background: white;
+    padding: 27px 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+    border-left: 5px solid #4361ee;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 7px 18px rgba(0,0,0,0.1);
+}
+
+.card h3 {
+    font-size: 15px;
+    color: #777;
+    font-weight: 500;
+}
+
+.card p {
+    font-size: 34px;
+    font-weight: bold;
+    color: #243b67;
+    margin-top: 15px;
+}
+
+/* COMMON SECTION STYLING */
+.applications {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+    margin-bottom: 35px;
+}
+
+.section-heading {
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    color: #243b67;
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.section-heading p {
+    color: #888;
+    font-size: 14px;
+}
+
+/* STUDENT PROFILE FORM */
+#profileForm {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.profile-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.profile-field label {
+    color: #243b67;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.profile-field input,
+.profile-field textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #dce1eb;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #26334d;
+    outline: none;
+    background: #fff;
+    transition: 0.3s;
+}
+
+.profile-field input:focus,
+.profile-field textarea:focus {
+    border-color: #4361ee;
+    box-shadow: 0 0 5px rgba(67,97,238,0.2);
+}
+
+.profile-field input[readonly] {
+    background: #f0f2f6;
+    cursor: not-allowed;
+}
+
+.profile-field textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+#saveProfile {
+    grid-column: 1 / -1;
+    width: fit-content;
+    padding: 13px 28px;
+    background: #243b67;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#saveProfile:hover {
+    background: #4361ee;
+}
+
+#profileMessage {
+    grid-column: 1 / -1;
+    font-size: 14px;
+    color: #16803c;
+}
+
+/* SEARCH BOX */
+.search-box {
+    margin-bottom: 25px;
+}
+
+#search {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+#search:focus {
+    border-color: #4361ee;
+    box-shadow: 0 0 5px rgba(67,97,238,0.2);
+}
+
+/* APPLICATION CARDS */
+.application-card {
+    border: 1px solid #e5e8ef;
+    padding: 22px;
+    margin-bottom: 18px;
+    border-radius: 10px;
+    background: #fff;
+    transition: 0.3s;
+}
+
+.application-card:hover {
+    border-color: #4361ee;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+.application-card h3 {
+    color: #243b67;
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.application-card p {
+    color: #666;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+/* STATUS */
+.status {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 7px 15px;
+    border-radius: 20px;
+    background: #fff1c9;
+    color: #9a6800;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* FOOTER */
+footer {
+    background: #243b67;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 60px;
+    font-size: 14px;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 900px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .container {
+        width: 92%;
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    #profileForm {
+        grid-template-columns: 1fr;
+    }
+
+    .page-heading h1 {
+        font-size: 26px;
+    }
+
+    .applications {
+        padding: 18px;
+    }
+
+    #saveProfile {
+        width: 100%;
+    }
+}

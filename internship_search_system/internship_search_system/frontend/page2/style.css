@@ -1,0 +1,403 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fc;
+    color: #263248;
+}
+
+/* Navigation */
+.navbar {
+    background: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+.logo span {
+    color: #263248;
+}
+
+nav {
+    display: flex;
+    gap: 28px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #555;
+    font-size: 15px;
+}
+
+nav a:hover,
+nav a.active {
+    color: #2563eb;
+    font-weight: bold;
+}
+
+/* Hero */
+.hero {
+    background: linear-gradient(120deg, #1d4ed8, #60a5fa);
+    color: white;
+    text-align: center;
+    padding: 55px 20px;
+}
+
+.hero h1 {
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    font-size: 16px;
+}
+
+/* Main Container */
+.container {
+    width: 88%;
+    max-width: 1200px;
+    margin: 35px auto;
+}
+
+/* Search */
+.search-box {
+    display: flex;
+    background: white;
+    padding: 12px;
+    border-radius: 10px;
+    gap: 12px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+    margin-bottom: 30px;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 13px;
+    border: none;
+    outline: none;
+    font-size: 15px;
+    min-width: 0;
+}
+
+.search-box button,
+.apply-btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.search-box button:hover,
+.apply-btn:hover {
+    background: #1d4ed8;
+}
+
+/* Main Content */
+.content {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 25px;
+}
+
+/* Filters */
+.filters {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    height: fit-content;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+}
+
+.filter-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.filter-heading h2 {
+    font-size: 21px;
+}
+
+.reset {
+    border: none;
+    background: none;
+    color: #2563eb;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.filter-group {
+    margin-bottom: 20px;
+}
+
+.filter-group label {
+    display: block;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 9px;
+}
+
+.filter-group select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #d6dce8;
+    border-radius: 6px;
+    background: white;
+    font-size: 14px;
+    outline-color: #2563eb;
+}
+
+.apply-btn {
+    width: 100%;
+    margin-top: 5px;
+}
+
+/* Results */
+.results {
+    min-width: 0;
+}
+
+.results-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.results-header h2 {
+    font-size: 23px;
+    margin-bottom: 7px;
+}
+
+.results-header p {
+    color: #777;
+    font-size: 14px;
+}
+
+.sort {
+    padding: 10px;
+    border: 1px solid #d6dce8;
+    border-radius: 6px;
+    background: white;
+}
+
+/* Internship Cards */
+.internship-list {
+    display: grid;
+    gap: 18px;
+}
+
+.internship-card {
+    background: white;
+    padding: 23px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+    border: 1px solid #edf0f5;
+    transition: 0.2s;
+}
+
+.internship-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px rgba(0,0,0,0.08);
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.internship-card h3 {
+    font-size: 20px;
+    color: #1d4ed8;
+    margin-bottom: 7px;
+}
+
+.company {
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.tag-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0;
+}
+
+.tag {
+    background: #eff6ff;
+    color: #2563eb;
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+.internship-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 17px;
+    margin: 15px 0;
+    color: #555;
+    font-size: 14px;
+}
+
+.stipend {
+    font-weight: bold;
+    color: #16834a;
+    margin: 12px 0;
+}
+
+.view-btn {
+    border: 1px solid #2563eb;
+    background: white;
+    color: #2563eb;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.view-btn:hover {
+    background: #2563eb;
+    color: white;
+}
+
+/* No Results */
+.no-results {
+    text-align: center;
+    background: white;
+    padding: 45px 20px;
+    border-radius: 10px;
+}
+
+.no-results h3 {
+    margin-bottom: 10px;
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 100;
+}
+
+.modal[hidden] {
+    display: none;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    max-width: 500px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 17px;
+    border: none;
+    background: none;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.modal-content h2 {
+    color: #2563eb;
+    margin-bottom: 12px;
+}
+
+.modal-content p {
+    margin: 12px 0;
+    line-height: 1.6;
+}
+
+/* Footer */
+footer {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 45px;
+}
+
+/* Responsive Design */
+@media (max-width: 850px) {
+    .content {
+        grid-template-columns: 1fr;
+    }
+
+    .filters {
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero h1 {
+        font-size: 26px;
+    }
+
+    .container {
+        width: 94%;
+    }
+
+    .search-box {
+        flex-direction: column;
+    }
+
+    .search-box button {
+        width: 100%;
+    }
+
+    .results-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .sort {
+        width: 100%;
+    }
+
+    .internship-info {
+        flex-direction: column;
+        gap: 9px;
+    }
+}

@@ -1,0 +1,265 @@
+
+/* GENERAL RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: #f4f6fb;
+    color: #26334d;
+    line-height: 1.6;
+}
+
+/* HEADER */
+.dashboard-header {
+    background: #243b67;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.dashboard-header h1 {
+    font-size: 25px;
+}
+
+.dashboard-header button {
+    background: #ef4444;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.dashboard-header button:hover {
+    background: #dc2626;
+}
+
+/* MAIN CONTAINER */
+.dashboard-container {
+    width: 86%;
+    max-width: 1200px;
+    margin: 35px auto;
+}
+
+.dashboard-container > h2 {
+    color: #243b67;
+    margin-bottom: 8px;
+}
+
+.dashboard-container > p {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+/* DASHBOARD CARDS */
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin: 30px 0;
+}
+
+.dashboard-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+    border: 1px solid #e5eaf2;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.10);
+}
+
+.dashboard-card h3 {
+    color: #243b67;
+    margin-bottom: 10px;
+}
+
+.dashboard-card p {
+    color: #64748b;
+    margin-bottom: 12px;
+}
+
+/* CARD BUTTONS */
+.dashboard-card button {
+    background: #243b67;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.dashboard-card button:hover {
+    background: #36558a;
+}
+
+/* APPLICATIONS SECTION */
+.applications-section {
+    background: white;
+    padding: 25px;
+    margin-top: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+}
+
+.applications-section h2 {
+    color: #243b67;
+    margin-bottom: 20px;
+}
+
+#companyApplications .dashboard-card {
+    margin-bottom: 15px;
+}
+
+/* ADMIN DASHBOARD SECTIONS */
+#adminStudents,
+#adminCompanies,
+#adminInternships,
+#adminApplications {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+#adminStudents .dashboard-card,
+#adminCompanies .dashboard-card,
+#adminInternships .dashboard-card,
+#adminApplications .dashboard-card {
+    margin-bottom: 5px;
+}
+
+/* POST INTERNSHIP FORM */
+#postInternshipSection {
+    background: white;
+    padding: 30px;
+    margin-top: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+#postInternshipSection h2 {
+    color: #243b67;
+    margin-bottom: 25px;
+}
+
+#internshipForm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#internshipForm label {
+    color: #26334d;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+#internshipForm input,
+#internshipForm select,
+#internshipForm textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccd3df;
+    border-radius: 6px;
+    font-size: 15px;
+    margin-bottom: 8px;
+    background: white;
+}
+
+#internshipForm input:focus,
+#internshipForm select:focus,
+#internshipForm textarea:focus {
+    outline: none;
+    border-color: #36558a;
+}
+
+#internshipForm textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+#internshipForm button {
+    background: #243b67;
+    color: white;
+    padding: 13px 22px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 15px;
+    margin-top: 12px;
+}
+
+#internshipForm button:hover {
+    background: #36558a;
+}
+
+#internshipMessage {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+/* TABLET RESPONSIVENESS */
+@media (max-width: 900px) {
+    .dashboard-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-container {
+        width: 90%;
+    }
+}
+
+/* MOBILE RESPONSIVENESS */
+@media (max-width: 600px) {
+    .dashboard-header {
+        padding: 16px 5%;
+    }
+
+    .dashboard-header h1 {
+        font-size: 20px;
+    }
+
+    .dashboard-container {
+        width: 92%;
+        margin: 25px auto;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-card {
+        padding: 20px;
+    }
+
+    .applications-section {
+        padding: 18px;
+    }
+
+    #postInternshipSection {
+        padding: 18px;
+    }
+
+    #adminStudents,
+    #adminCompanies,
+    #adminInternships,
+    #adminApplications {
+        grid-template-columns: 1fr;
+    }
+}

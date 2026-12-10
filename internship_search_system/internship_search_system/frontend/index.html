@@ -1,0 +1,561 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InternshipHub | Home</title>
+<link rel="stylesheet" href="style.css">
+    <style>
+        /* GENERAL STYLING */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f8faff;
+            color: #1e293b;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* NAVIGATION BAR */
+        header {
+            background: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #334155;
+            margin-left: 25px;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #2563eb;
+        }
+
+        /* HERO SECTION */
+        .hero {
+    background: linear-gradient(120deg, #6d28d9, #a78bfa);
+    color: white;
+    text-align: center;
+    padding: 90px 20px;
+}
+
+        .hero h1 {
+            font-size: 43px;
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            font-size: 17px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        /* SEARCH BAR */
+        .search-box button {
+    background: #7c3aed;
+    color: white;
+}
+
+        .search-box input {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            outline: none;
+            font-size: 15px;
+            min-width: 0;
+        }
+
+        .search-box button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 14px 22px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .search-box button:hover {
+            background: #1e40af;
+        }
+
+        #searchMessage {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        /* FEATURED SECTION */
+        .featured {
+            padding: 65px 8%;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-heading h2 {
+            font-size: 30px;
+            color: #1e3a8a;
+            margin-bottom: 10px;
+        }
+
+        .section-heading p {
+            color: #64748b;
+        }
+
+        /* INTERNSHIP CARDS */
+        .internship-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.09);
+        }
+
+        .card h3 {
+            color: #1e40af;
+            margin-bottom: 12px;
+        }
+
+        .company {
+            color: #64748b;
+            margin-bottom: 18px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #eff6ff;
+            color: #1d4ed8;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin: 3px;
+        }
+
+        .details {
+            margin-top: 18px;
+            color: #475569;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .view-btn {
+            margin-top: 20px;
+            background: #2563eb;
+            color: white;
+            padding: 11px 18px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .view-btn:hover {
+            background: #1e40af;
+        }
+
+        /* ABOUT SECTION */
+        .about {
+            background: #eff6ff;
+            padding: 60px 10%;
+            text-align: center;
+        }
+
+        .about h2 {
+            color: #1e3a8a;
+            margin-bottom: 18px;
+            font-size: 29px;
+        }
+
+        .about p {
+            max-width: 750px;
+            margin: auto;
+            color: #475569;
+            line-height: 1.8;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #172554;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            font-size: 14px;
+        }
+
+        /* RESPONSIVE DESIGN */
+        
+/* TABLETS AND SMALL LAPTOPS */
+@media (max-width: 1024px) {
+
+    .internship-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .featured {
+        padding: 50px 5%;
+    }
+}
+
+/* MOBILE PHONES */
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 16px 5%;
+    }
+
+    nav {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    nav a {
+        margin: 0;
+        font-size: 14px;
+    }
+
+    .hero {
+        padding: 65px 18px;
+    }
+
+    .hero h1 {
+        font-size: clamp(25px, 7vw, 34px);
+        line-height: 1.25;
+    }
+
+    .hero p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .search-box {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .search-box input {
+        width: 100%;
+    }
+
+    .search-box button {
+        width: 100%;
+    }
+
+    .internship-container {
+        grid-template-columns: 1fr;
+    }
+
+    .featured {
+        padding: 45px 6%;
+    }
+
+    .section-heading h2 {
+        font-size: 25px;
+    }
+
+    .about {
+        padding: 45px 7%;
+    }
+}
+
+/* VERY SMALL PHONES */
+@media (max-width: 380px) {
+
+    .logo {
+        font-size: 20px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .hero h1 {
+        font-size: 25px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .search-box input {
+        font-size: 13px;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header>
+
+        <div class="logo">
+            InternshipHub
+        </div>
+
+        <nav>
+    <a href="index.html">Home</a>
+    <a href="../page2/index.html">Internships</a>
+    <a href="../page3/index.html">My Applications</a>
+</nav>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+
+       <h1>Discover Internships That Match Your Skills</h1>
+
+        <p>
+    Explore exciting internship opportunities,
+    improve your skills and take the first step
+    towards your dream career.
+</p>
+
+        <!-- SEARCH BAR -->
+        <form class="search-box" id="searchForm">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search by role, company or keyword..."
+                maxlength="100"
+                aria-label="Search internships"
+            >
+
+            <button type="submit">
+                Search
+            </button>
+
+        </form>
+
+        <p id="searchMessage" aria-live="polite"></p>
+
+    </section>
+
+
+    <!-- FEATURED INTERNSHIPS -->
+    <section class="featured">
+
+        <div class="section-heading">
+
+            <h2>Featured Internships</h2>
+
+            <p>
+                Explore some example internship opportunities.
+            </p>
+
+        </div>
+
+
+        <div class="internship-container">
+
+
+            <!-- CARD 1 -->
+            <div class="card">
+
+                <h3>Frontend Developer Intern</h3>
+
+                <p class="company">
+                    ABC Technologies
+                </p>
+
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+                <span class="tag">JavaScript</span>
+
+                <div class="details">
+
+                    <p>📍 Bangalore</p>
+                    <p>💻 Remote</p>
+                    <p>⏳ 3 Months</p>
+
+                </div>
+
+                <button class="view-btn" onclick="openSearch('Frontend Developer')">
+                    Explore Internships
+                </button>
+
+            </div>
+
+
+            <!-- CARD 2 -->
+            <div class="card">
+
+                <h3>Python Developer Intern</h3>
+
+                <p class="company">
+                    Tech Solutions
+                </p>
+
+                <span class="tag">Python</span>
+                <span class="tag">Django</span>
+                <span class="tag">SQL</span>
+
+                <div class="details">
+
+                    <p>📍 Hubballi</p>
+                    <p>🏢 On-site</p>
+                    <p>⏳ 6 Months</p>
+
+                </div>
+
+                <button class="view-btn" onclick="openSearch('Python Developer')">
+                    Explore Internships
+                </button>
+
+            </div>
+
+
+            <!-- CARD 3 -->
+            <div class="card">
+
+                <h3>Data Analyst Intern</h3>
+
+                <p class="company">
+                    Digital Analytics
+                </p>
+
+                <span class="tag">Excel</span>
+                <span class="tag">SQL</span>
+                <span class="tag">Python</span>
+
+                <div class="details">
+
+                    <p>📍 Mumbai</p>
+                    <p>💻 Hybrid</p>
+                    <p>⏳ 3 Months</p>
+
+                </div>
+
+                <button class="view-btn" onclick="openSearch('Data Analyst')">
+                    Explore Internships
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+    <section class="about" id="about">
+
+        <h2>About Our Platform</h2>
+
+        <p>
+            Internship Openings Search and Ranking System
+            helps students discover suitable internship
+            opportunities in one place. Students can search
+            using keywords, apply filters and view internships
+            ranked according to their skills and preferences.
+            Our goal is to make internship discovery easier
+            and more organized.
+        </p>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>
+            © 2026 InternshipHub.
+            Internship Openings Search and Ranking System.
+        </p>
+
+        <p>
+            Designed for students, built for opportunities.
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        // SEARCH FORM FUNCTIONALITY
+
+        const searchForm = document.getElementById("searchForm");
+
+        const searchInput = document.getElementById("searchInput");
+
+        const searchMessage = document.getElementById("searchMessage");
+
+
+        searchForm.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const keyword = searchInput.value.trim();
+
+            if (keyword === "") {
+
+                searchMessage.textContent =
+                    "Please enter a role or keyword to search.";
+
+                return;
+
+            }
+
+            // Navigate to the search page with the keyword
+            window.location.href =
+    "../page2/index.html?keyword=" + encodeURIComponent(keyword);
+
+        });
+
+
+        // FEATURED INTERNSHIP BUTTONS
+
+        function openSearch(role) {
+
+            function openSearch(role) {
+    window.location.href =
+        "../page2/index.html?keyword=" + encodeURIComponent(role);
+}
+
+        }
+
+    </script>
+
+</body>
+</html>

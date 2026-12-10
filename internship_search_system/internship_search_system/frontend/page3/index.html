@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard - Internship Portal</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>Internship Portal</h1>
+
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="../page2/index.html">Internships</a>
+            <a href="#applications">My Applications</a>
+            <a href="#profile">My Profile</a>
+
+            <button id="logoutBtn" class="logout-btn">
+                Logout
+            </button>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <main class="container">
+
+        <!-- PAGE HEADING -->
+        <section class="page-heading">
+            <h2>Student Dashboard</h2>
+            <p>Welcome to your Internship Portal. Manage your profile and applications here.</p>
+        </section>
+
+        <!-- STUDENT PROFILE -->
+        <section class="applications" id="profile">
+
+            <h2 class="section-heading">My Profile</h2>
+
+            <form id="profileForm">
+
+                <div class="profile-field">
+                    <label for="studentName">Full Name</label>
+                    <input
+                        type="text"
+                        id="studentName"
+                        placeholder="Enter your full name"
+                        required
+                    >
+                </div>
+
+                <div class="profile-field">
+                    <label for="studentEmail">Email</label>
+                    <input
+                        type="email"
+                        id="studentEmail"
+                        placeholder="Student email"
+                        readonly
+                    >
+                </div>
+
+                <div class="profile-field">
+                    <label for="studentPhone">Phone Number</label>
+                    <input
+                        type="tel"
+                        id="studentPhone"
+                        placeholder="Enter phone number"
+                    >
+                </div>
+
+                <div class="profile-field">
+                    <label for="college">College Name</label>
+                    <input
+                        type="text"
+                        id="college"
+                        placeholder="Enter college name"
+                    >
+                </div>
+
+                <div class="profile-field">
+                    <label for="degree">Degree</label>
+                    <input
+                        type="text"
+                        id="degree"
+                        placeholder="Example: BCA"
+                    >
+                </div>
+
+                <div class="profile-field">
+                    <label for="skills">Skills</label>
+                    <textarea
+                        id="skills"
+                        placeholder="Enter your skills"
+                    ></textarea>
+                </div>
+
+                <div class="profile-field">
+                    <label for="location">Location</label>
+                    <input
+                        type="text"
+                        id="location"
+                        placeholder="Enter your location"
+                    >
+                </div>
+
+                <button type="submit" id="saveProfile">
+                    Save Profile
+                </button>
+
+                <p id="profileMessage"></p>
+
+            </form>
+
+        </section>
+
+        <!-- APPLICATION STATISTICS -->
+        <section class="stats">
+
+            <div class="card">
+                <h3>Total Applications</h3>
+                <p id="total">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Pending</h3>
+                <p id="pending">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Accepted</h3>
+                <p id="accepted">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Rejected</h3>
+                <p id="rejected">0</p>
+            </div>
+
+        </section>
+
+        <!-- MY APPLICATIONS -->
+        <section class="applications" id="applications">
+
+            <div class="section-heading">
+                <h2>My Applications</h2>
+
+                <input
+                    type="text"
+                    id="search"
+                    placeholder="Search applications..."
+                >
+            </div>
+
+            <div id="applicationList">
+                Loading applications...
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 Internship Portal. All Rights Reserved.</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
