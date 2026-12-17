@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Internship Search</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/page2/style.css">
 </head>
 <body>
 
@@ -14,16 +13,17 @@
         <div class="logo">Intern<span>Finder</span></div>
 
         <nav>
-            <a href="../index.html">Home</a>
-            <a href="index.html" class="active">Internships</a>
-            <a href="../page3/index.html">My Applications</a>
+            <a href="/index.html">Home</a>
+            <a href="/page2/index.html" class="active">Internships</a>
+            <a href="/page3/index.html">My Applications</a>
+            <a href="/login.html">Login</a>
         </nav>
     </header>
 
     <!-- Page Heading -->
     <section class="hero">
         <h1>Find Your Perfect Internship</h1>
-        <p>Discover opportunities that match your skills and career goals.</p>
+        <p>Discover opportunities ranked by Engine 2 using your skills and preferences.</p>
     </section>
 
     <!-- Search Section -->
@@ -31,7 +31,7 @@
 
         <div class="search-box">
             <input type="text" id="searchInput"
-                placeholder="Search by role, company or keyword...">
+                placeholder="Search by role, company, skill or keyword...">
             <button id="searchBtn">Search</button>
         </div>
 
@@ -40,20 +40,21 @@
             <!-- Filters -->
             <aside class="filters">
                 <div class="filter-heading">
-                    <h2>Filters</h2>
+                    <h2>Filters &amp; Ranking</h2>
                     <button id="resetBtn" class="reset">Reset</button>
                 </div>
 
                 <div class="filter-group">
-                    <label for="roleFilter">Job Role</label>
+                    <label for="userSkillsInput">Your Skills (40% Rank Weight)</label>
+                    <input type="text" id="userSkillsInput"
+                        placeholder="e.g. Python, SQL, React"
+                        style="width:100%; padding:11px; border:1px solid #d6dce8; border-radius:6px; font-size:14px;">
+                </div>
+
+                <div class="filter-group">
+                    <label for="roleFilter">Job Role / Category</label>
                     <select id="roleFilter">
                         <option value="">All Roles</option>
-                        <option value="Web Developer">Web Developer</option>
-                        <option value="Java Developer">Java Developer</option>
-                        <option value="Python Developer">Python Developer</option>
-                        <option value="Frontend Developer">Frontend Developer</option>
-                        <option value="Data Analyst">Data Analyst</option>
-                        <option value="UI/UX Designer">UI/UX Designer</option>
                     </select>
                 </div>
 
@@ -61,25 +62,13 @@
                     <label for="locationFilter">Location</label>
                     <select id="locationFilter">
                         <option value="">All Locations</option>
-                        <option value="Bengaluru">Bengaluru</option>
-                        <option value="Mumbai">Mumbai</option>
-                        <option value="Hyderabad">Hyderabad</option>
-                        <option value="Pune">Pune</option>
-                        <option value="Delhi">Delhi</option>
                     </select>
                 </div>
 
                 <div class="filter-group">
-                    <label for="skillFilter">Skills</label>
+                    <label for="skillFilter">Required Skill</label>
                     <select id="skillFilter">
                         <option value="">All Skills</option>
-                        <option value="HTML">HTML</option>
-                        <option value="CSS">CSS</option>
-                        <option value="JavaScript">JavaScript</option>
-                        <option value="React">React</option>
-                        <option value="Python">Python</option>
-                        <option value="Java">Java</option>
-                        <option value="SQL">SQL</option>
                     </select>
                 </div>
 
@@ -97,15 +86,23 @@
                     <label for="durationFilter">Duration</label>
                     <select id="durationFilter">
                         <option value="">Any Duration</option>
-                        <option value="1">1 Month</option>
-                        <option value="2">2 Months</option>
-                        <option value="3">3 Months</option>
-                        <option value="6">6 Months</option>
+                        <option value="1.5">6 Weeks (~1.5 Months)</option>
+                        <option value="2">2 Months (8 Weeks)</option>
+                        <option value="3">3 Months (12 Weeks)</option>
+                        <option value="4">4 Months (16 Weeks)</option>
+                        <option value="6">6 Months (24 Weeks)</option>
                     </select>
                 </div>
 
+                <div class="filter-group" style="display:flex; align-items:center; gap:8px;">
+                    <input type="checkbox" id="strictFilter" checked style="width:auto;">
+                    <label for="strictFilter" style="margin:0; font-weight:normal; cursor:pointer;">
+                        Strict filters (uncheck for soft ranking)
+                    </label>
+                </div>
+
                 <button id="applyBtn" class="apply-btn">
-                    Apply Filters
+                    Apply &amp; Rank
                 </button>
             </aside>
 
@@ -118,7 +115,9 @@
                     </div>
 
                     <select id="sortFilter" class="sort">
-                        <option value="default">Sort: Recommended</option>
+                        <option value="score">Sort: Best Match (Engine 2)</option>
+                        <option value="deadline">Nearest Deadline</option>
+                        <option value="new">Newest First</option>
                         <option value="stipend">Highest Stipend</option>
                         <option value="duration">Shortest Duration</option>
                     </select>
@@ -144,9 +143,10 @@
     </div>
 
     <footer>
-        <p>© 2026 InternFinder | Internship Search & Ranking System</p>
+        <p>© 2026 InternFinder | Internship Search &amp; Ranking System</p>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="/engine2/engine2_logic_and_rules.js"></script>
+    <script src="/page2/script.js"></script>
 </body>
 </html>

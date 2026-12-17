@@ -1,5 +1,5 @@
 
-const API_URL = "http://127.0.0.1:5000";
+const API_URL = window.location.origin === "null" ? "http://127.0.0.1:5000" : "";
 
 // CHECK LOGIN AND ROLE
 async function checkAccess() {
@@ -11,7 +11,7 @@ async function checkAccess() {
 
         if (!response.ok) {
             alert("Please login first!");
-            window.location.href = "login.html";
+            window.location.href = "/login.html";
             return false;
         }
 
@@ -21,7 +21,7 @@ async function checkAccess() {
 
         if (data.role !== requiredRole) {
             alert("Access denied! You are not authorized.");
-            window.location.href = "login.html";
+            window.location.href = "/login.html";
             return false;
         }
 
@@ -44,11 +44,11 @@ async function logout() {
         });
 
         alert("Logged out successfully!");
-        window.location.href = "login.html";
+        window.location.href = "/login.html";
 
     } catch (error) {
         console.error("Logout error:", error);
-        window.location.href = "login.html";
+        window.location.href = "/login.html";
     }
 }
 
@@ -160,7 +160,12 @@ async function loadCompanyApplications() {
                 <p><strong>Internship:</strong> ${app.internship || app.position || app.role || "Not specified"}</p>
                 <p><strong>Company:</strong> ${app.company || "Not specified"}</p>
                 <p><strong>Location:</strong> ${app.location || "Not specified"}</p>
-                <p><strong>Status:</strong> ${app.status || "Pending"}</p>
+                <p><strong>Status:</strong> <span id="status-${app.id}">${app.status || "Pending"}</span></p>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button type="button" onclick="updateAppStatus(${app.id}, 'Selected')">Accept</button>
+                    <button type="button" onclick="updateAppStatus(${app.id}, 'Rejected')">Reject</button>
+                    <button type="button" onclick="updateAppStatus(${app.id}, 'Pending')">Mark Pending</button>
+                </div>
             </div>
         `).join("");
 
@@ -172,6 +177,29 @@ async function loadCompanyApplications() {
         if (container) {
             container.innerHTML = "<p>Unable to load applications.</p>";
         }
+    }
+}
+
+// UPDATE APPLICATION STATUS (COMPANY)
+async function updateAppStatus(applicationId, status) {
+    try {
+        const response = await fetch(`${API_URL}/api/company/applications/${applicationId}/status`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            credentials: "include",
+            body: JSON.stringify({ status })
+        });
+        const data = await response.json();
+        if (!response.ok) {
+            alert(data.message || "Unable to update status.");
+            return;
+        }
+        loadCompanyApplications();
+    } catch (error) {
+        console.error("Update status error:", error);
+        alert("Unable to connect to server.");
     }
 }
 

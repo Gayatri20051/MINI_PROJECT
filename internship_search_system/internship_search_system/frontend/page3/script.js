@@ -1,5 +1,5 @@
 
-const API_URL = "http://127.0.0.1:5000";
+const API_URL = window.location.origin === "null" ? "http://127.0.0.1:5000" : "";
 
 // LOAD STUDENT APPLICATIONS
 async function loadApplications() {
@@ -13,7 +13,7 @@ async function loadApplications() {
 
         if (response.status === 401 || response.status === 403) {
             alert(data.message || "Please login as a student.");
-            window.location.href = "../login.html";
+            window.location.href = "/login.html";
             return;
         }
 
@@ -180,7 +180,7 @@ async function logoutStudent() {
 
         if (response.ok && data.success) {
             alert("Logged out successfully!");
-            window.location.href = "../login.html";
+            window.location.href = "/login.html";
         } else {
             alert(data.message || "Unable to logout.");
         }

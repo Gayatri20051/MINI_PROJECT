@@ -12,30 +12,46 @@
 // ---------- Helper functions ----------
 const low = (s) => String(s || '').toLowerCase().trim();
 const tokens = (t) => low(t).split(/[^a-z0-9+#.]+/).filter((x) => x.length > 1);
-const daysFromNow = (d) => Math.round((new Date(d) - Date.now()) / 864e5);
+const daysFromNow = (d) => {
+  if (d === null || d === undefined || String(d).trim() === '') return null;
+  const ms = new Date(d).getTime();
+  if (Number.isNaN(ms)) return null;
+  return Math.round((ms - Date.now()) / 864e5);
+};
 
 // ---------- RULE 3: Score weights (total = 100, as in the SRS) ----------
 const WEIGHTS = { skill: 40, role: 20, location: 15, mode: 10, duration: 10, fresh: 5 };
 
 // ---------- RULE 1: Is this internship allowed to appear? ----------
 function isAllowed(it, q) {
-  if (daysFromNow(it.deadline) < 0) return false;            // deadline has passed
+  const dl = daysFromNow(it.deadline);
+  if (dl !== null && dl < 0) return false;                  // deadline has passed
+  const skillsArr = Array.isArray(it.skills) ? it.skills : [];
   const words = tokens(q.keyword);
   if (words.length) {                                          // keyword must match something
-    const text = low([it.title, it.company, it.category, it.skills.join(' '), it.description].join(' '));
+    const text = low([it.title, it.company, it.category, skillsArr.join(' '), it.description].join(' '));
     if (!words.some((w) => text.includes(w))) return false;
+  }
+  if (q.role) {
+    const roleFilter = low(q.role);
+    const titleAndCat = low((it.title || '') + ' ' + (it.category || ''));
+    if (!titleAndCat.includes(roleFilter)) return false;
   }
   if (q.strict) {                                              // mandatory filters (exact match only)
     if (q.location && low(it.location) !== low(q.location)) return false;
-    if (q.mode && it.mode !== q.mode) return false;
-    if (q.duration && it.durationMonths !== q.duration) return false;
+    if (q.mode && low(it.mode) !== low(q.mode)) return false;
+    if (q.duration && Number(it.durationMonths) !== Number(q.duration)) return false;
+    if (q.skill) {
+      const targetSkill = low(q.skill);
+      if (!skillsArr.some((s) => low(s) === targetSkill)) return false;
+    }
   }
   return true;
 }
 
 // ---------- RULE 2: Duplicate check (same title + company + location) ----------
 function duplicateKey(it) {
-  return low(it.title + '|' + it.company + '|' + it.location);
+  return low((it.title || '') + '|' + (it.company || '') + '|' + (it.location || ''));
 }
 
 // ---------- RULE 3: Score one internship (0 to 100) ----------
@@ -43,41 +59,53 @@ function duplicateKey(it) {
 // and the score is scaled over the components that apply (SRS: "normalize the score").
 function scoreOne(it, q) {
   const v = {};
+  const skillsArr = Array.isArray(it.skills) ? it.skills : [];
+  const qSkills = Array.isArray(q.skills) ? q.skills.map(low).filter(Boolean) : [];
 
-  // Role: keyword found in title/category = full match, found elsewhere = half match
-  const words = tokens(q.keyword);
+  // Role: keyword/role found in title/category = full match, found elsewhere = half match
+  const roleQuery = [q.keyword, q.role].filter(Boolean).join(' ');
+  const words = tokens(roleQuery);
   if (words.length) {
     let s = 0;
     words.forEach((w) => {
       if (low(it.title).includes(w) || low(it.category).includes(w)) s += 1;
-      else if (low([it.company, it.skills.join(' '), it.description].join(' ')).includes(w)) s += 0.5;
+      else if (low([it.company, skillsArr.join(' '), it.description].join(' ')).includes(w)) s += 0.5;
     });
     v.role = s / words.length;
   }
 
   // Skills: share of the internship's required skills that the student has
-  if (q.skills.length && it.skills.length) {
-    const mine = q.skills.map(low);
-    v.skill = it.skills.filter((s) => mine.includes(low(s))).length / it.skills.length;
+  if (qSkills.length && skillsArr.length) {
+    v.skill = skillsArr.filter((s) => qSkills.includes(low(s))).length / skillsArr.length;
   }
 
   // Location: same city = 1, remote job for a different city = 0.6, otherwise 0
-  if (q.location && it.location) {
-    v.location = low(it.location) === low(q.location) ? 1 : it.mode === 'Remote' ? 0.6 : 0;
+  if (q.location) {
+    if (it.location && low(it.location) === low(q.location)) v.location = 1;
+    else if (low(it.mode) === 'remote') v.location = 0.6;
+    else if (it.location) v.location = 0;
   }
 
-  // Work mode: same = 1, different = 0
-  if (q.mode) v.mode = it.mode === q.mode ? 1 : 0;
+  // Work mode: same = 1, different = 0 (skip when listing work mode is missing)
+  if (q.mode && it.mode) v.mode = low(it.mode) === low(q.mode) ? 1 : 0;
 
-  // Duration: exact = 1, loses one third for every month of difference
-  if (q.duration) v.duration = Math.max(0, 1 - Math.abs(it.durationMonths - q.duration) / 3);
+  // Duration: exact = 1, loses one third for every month of difference (skip when missing)
+  if (q.duration && Number(it.durationMonths) > 0) {
+    v.duration = Math.max(0, 1 - Math.abs(Number(it.durationMonths) - Number(q.duration)) / 3);
+  }
 
   // Freshness: recently posted (up to 45 days) + closing soon (within 14 days) gets a bonus
-  const age = Math.abs(daysFromNow(it.posted));
-  v.fresh = Math.max(0, 1 - age / 45) * 0.5 + (daysFromNow(it.deadline) <= 14 ? 0.5 : 0.25);
+  const age = daysFromNow(it.posted);
+  const dl = daysFromNow(it.deadline);
+  if (age !== null || dl !== null) {
+    const recencyPart = age !== null ? Math.max(0, 1 - Math.abs(age) / 45) * 0.5 : 0.25;
+    const deadlinePart = dl !== null ? (dl <= 14 ? 0.5 : 0.25) : 0.25;
+    v.fresh = recencyPart + deadlinePart;
+  }
 
   const used = Object.keys(v);
   const total = used.reduce((a, k) => a + WEIGHTS[k], 0);
+  if (!total) return { score: 0, parts: [] };
   const parts = used.map((k) => ({ name: k, value: v[k], weight: WEIGHTS[k], points: (v[k] * WEIGHTS[k] / total) * 100 }));
   const score = parts.reduce((a, p) => a + p.points, 0);
   return { score: Math.round(score * 100) / 100, parts };
@@ -86,10 +114,13 @@ function scoreOne(it, q) {
 // ---------- RULE 4: Order of the results ----------
 // Default: highest score first. If two have the same score, the nearest deadline comes first.
 function compare(sort) {
+  const effDays = (x) => (x.daysLeft === null || x.daysLeft === undefined ? Number.MAX_SAFE_INTEGER : x.daysLeft);
   return (a, b) => {
-    if (sort === 'deadline') return a.daysLeft - b.daysLeft || b.score - a.score;
-    if (sort === 'new') return new Date(b.posted) - new Date(a.posted) || b.score - a.score;
-    return b.score - a.score || a.daysLeft - b.daysLeft;
+    if (sort === 'deadline') return effDays(a) - effDays(b) || b.score - a.score;
+    if (sort === 'new') return new Date(b.posted || 0) - new Date(a.posted || 0) || b.score - a.score;
+    if (sort === 'stipend') return (b.stipend || 0) - (a.stipend || 0) || b.score - a.score;
+    if (sort === 'duration') return (a.durationMonths || Number.MAX_SAFE_INTEGER) - (b.durationMonths || Number.MAX_SAFE_INTEGER) || b.score - a.score;
+    return b.score - a.score || effDays(a) - effDays(b);
   };
 }
 
@@ -155,6 +186,29 @@ function rankResults(list, sort, limit) {
   const out = [];
   while (heap.size() && out.length < (limit || list.length)) out.push(heap.pop());
   return out;
+}
+
+// Full Engine 2 pipeline: deduplicate -> Rule 1 filter -> Rule 3 score -> Rule 4 RankingHeap sort
+function evaluateAndRank(records, q, limit) {
+  const query = Object.assign({ keyword: '', role: '', skills: [], skill: '', location: '', mode: '', duration: 0, strict: false, sort: 'score' }, q || {});
+  const seen = new Set();
+  const list = [];
+  let duplicatesRemoved = 0;
+  let rejectedCount = 0;
+
+  for (const it of (records || [])) {
+    const key = duplicateKey(it);
+    if (seen.has(key)) { duplicatesRemoved++; continue; }
+    seen.add(key);
+    if (!isAllowed(it, query)) { rejectedCount++; continue; }
+    list.push(Object.assign({}, it, { daysLeft: daysFromNow(it.deadline) }, scoreOne(it, query)));
+  }
+
+  return {
+    results: rankResults(list, query.sort, limit),
+    duplicatesRemoved,
+    rejectedCount
+  };
 }
 
 // ---------- Sample internship records (used only for the demo) ----------
@@ -394,10 +448,16 @@ const data = [
  }
 ];
 
-module.exports = { WEIGHTS, isAllowed, duplicateKey, scoreOne, compare, rankResults, RankingHeap, daysFromNow, low };
+const Engine2Exports = { WEIGHTS, isAllowed, duplicateKey, scoreOne, compare, rankResults, evaluateAndRank, RankingHeap, daysFromNow, low };
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = Engine2Exports;
+}
+if (typeof window !== 'undefined') {
+  window.Engine2 = Engine2Exports;
+}
 
 // ---------- DEMO: runs only when you type  node engine2_logic_and_rules.js ----------
-if (require.main === module) {
+if (typeof require !== 'undefined' && typeof module !== 'undefined' && require.main === module) {
   
   function run(title, q) {
     const seen = new Set();

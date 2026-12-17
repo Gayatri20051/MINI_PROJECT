@@ -1,4 +1,5 @@
 
+const API_URL = window.location.origin === "null" ? "http://127.0.0.1:5000" : "";
 const loginForm = document.getElementById("loginForm");
 const message = document.getElementById("message");
 
@@ -13,7 +14,7 @@ loginForm.addEventListener("submit", async function(event) {
 
     try {
         const response = await fetch(
-            "http://127.0.0.1:5000/api/login",
+            `${API_URL}/api/login`,
             {
                 method: "POST",
                 headers: {
@@ -34,13 +35,13 @@ loginForm.addEventListener("submit", async function(event) {
             message.textContent = "Login successful!";
 
             if (data.role === "student") {
-                window.location.href = "page3/index.html";
+                window.location.href = "/page3/index.html";
             }
             else if (data.role === "company") {
-                window.location.href = "company.html";
+                window.location.href = "/company.html";
             }
             else if (data.role === "admin") {
-                window.location.href = "admin.html";
+                window.location.href = "/admin.html";
             }
         } else {
             message.textContent = data.message;

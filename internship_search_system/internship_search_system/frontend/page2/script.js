@@ -1,92 +1,17 @@
+const API_URL = window.location.origin === "null" ? "http://127.0.0.1:5000" : "";
 
-const API_URL = "http://127.0.0.1:5000";
-
-// SAMPLE INTERNSHIP DATA
-const sampleInternships = [
-    {
-        id: 1,
-        role: "Frontend Developer",
-        company: "Tech Solutions",
-        location: "Bengaluru",
-        skills: ["HTML", "CSS", "JavaScript", "React"],
-        mode: "Remote",
-        duration: 3,
-        durationText: "3 Months",
-        stipend: 12000,
-        description: "Work on responsive websites and develop user-friendly frontend interfaces."
-    },
-    {
-        id: 2,
-        role: "Java Developer",
-        company: "Infosys",
-        location: "Pune",
-        skills: ["Java", "SQL"],
-        mode: "On-site",
-        duration: 6,
-        durationText: "6 Months",
-        stipend: 15000,
-        description: "Learn Java programming and work on backend application development."
-    },
-    {
-        id: 3,
-        role: "Python Developer",
-        company: "CodeCraft",
-        location: "Hyderabad",
-        skills: ["Python", "SQL"],
-        mode: "Hybrid",
-        duration: 3,
-        durationText: "3 Months",
-        stipend: 10000,
-        description: "Develop Python applications and work with databases."
-    },
-    {
-        id: 4,
-        role: "Web Developer",
-        company: "Digital World",
-        location: "Mumbai",
-        skills: ["HTML", "CSS", "JavaScript"],
-        mode: "On-site",
-        duration: 2,
-        durationText: "2 Months",
-        stipend: 8000,
-        description: "Build and maintain websites using modern web technologies."
-    },
-    {
-        id: 5,
-        role: "Data Analyst",
-        company: "DataTech",
-        location: "Delhi",
-        skills: ["Python", "SQL"],
-        mode: "Remote",
-        duration: 6,
-        durationText: "6 Months",
-        stipend: 18000,
-        description: "Analyze datasets, prepare reports and identify useful business insights."
-    },
-    {
-        id: 6,
-        role: "UI/UX Designer",
-        company: "Creative Studio",
-        location: "Bengaluru",
-        skills: ["HTML", "CSS"],
-        mode: "Hybrid",
-        duration: 1,
-        durationText: "1 Month",
-        stipend: 7000,
-        description: "Design attractive interfaces and improve the user experience."
-    }
-];
-
-// ALL INTERNSHIPS
-let internships = [...sampleInternships];
+// ALL INTERNSHIPS LOADED FROM ENGINE 1 VIA FLASK
+let internships = [];
 
 // GET HTML ELEMENTS
 const searchInput = document.getElementById("searchInput");
+const userSkillsInput = document.getElementById("userSkillsInput");
 const roleFilter = document.getElementById("roleFilter");
 const locationFilter = document.getElementById("locationFilter");
 const skillFilter = document.getElementById("skillFilter");
 const modeFilter = document.getElementById("modeFilter");
 const durationFilter = document.getElementById("durationFilter");
+const strictFilter = document.getElementById("strictFilter");
 const sortFilter = document.getElementById("sortFilter");
 
 const internshipList = document.getElementById("internshipList");
@@ -96,7 +21,62 @@ const noResults = document.getElementById("noResults");
 const detailsModal = document.getElementById("detailsModal");
 const modalDetails = document.getElementById("modalDetails");
 
-// FETCH INTERNSHIPS FROM FLASK
+function populateSelect(selectEl, defaultLabel, items) {
+    const current = selectEl.value;
+    selectEl.innerHTML = `<option value="">${defaultLabel}</option>`;
+    items.forEach(item => {
+        const opt = document.createElement("option");
+        opt.value = item;
+        opt.textContent = item;
+        selectEl.appendChild(opt);
+    });
+    if (current && items.includes(current)) {
+        selectEl.value = current;
+    }
+}
+
+function formatStipend(stipend, currency) {
+    if (stipend === null || stipend === undefined) return "Not disclosed";
+    if (Number(stipend) === 0) return "Unpaid";
+    const symbol = currency === "INR" || !currency ? "₹" : `${currency} `;
+    return `${symbol}${Number(stipend).toLocaleString("en-IN")} / month`;
+}
+
+// PREFILL FROM URL (?keyword=...) AND LOGGED-IN STUDENT PROFILE
+function applyInitialUrlParams() {
+    const params = new URLSearchParams(window.location.search);
+    const kw = params.get("keyword");
+    if (kw) {
+        searchInput.value = kw;
+    }
+}
+
+async function prefillStudentProfile() {
+    try {
+        const response = await fetch(`${API_URL}/api/student/profile`, {
+            method: "GET",
+            credentials: "include"
+        });
+        if (!response.ok) return;
+        const data = await response.json();
+        const profile = data.profile || {};
+        if (profile.skills && !userSkillsInput.value.trim()) {
+            userSkillsInput.value = profile.skills;
+        }
+        if (profile.location && !locationFilter.value) {
+            const matchOption = Array.from(locationFilter.options).find(
+                opt => opt.value.toLowerCase() === profile.location.trim().toLowerCase()
+            );
+            if (matchOption) {
+                locationFilter.value = matchOption.value;
+            }
+        }
+    } catch (_err) {
+        // Browsing anonymously is allowed
+    }
+}
+
+// FETCH INTERNSHIPS FROM ENGINE 1 (VIA FLASK)
 async function loadInternships() {
     try {
         const response = await fetch(`${API_URL}/api/internships`, {
@@ -105,93 +85,77 @@ async function loadInternships() {
         });
 
         if (!response.ok) {
-            throw new Error("Could not load internships. Please login again.");
+            throw new Error("Could not load internships from server.");
         }
 
         const data = await response.json();
+        internships = data.internships || [];
 
-        const companyInternships = (data.internships || []).map(item => {
-            const durationText = String(item.duration || "");
-            const durationNumber = parseInt(durationText, 10);
+        const filters = data.filters || {};
+        populateSelect(roleFilter, "All Roles", filters.roles || []);
+        populateSelect(locationFilter, "All Locations", filters.locations || []);
+        populateSelect(skillFilter, "All Skills", filters.skills || []);
 
-            return {
-                id: `company-${item.id}`,
-                role: item.title,
-                company: item.company,
-                location: item.location,
-                skills: Array.isArray(item.skills)
-                    ? item.skills
-                    : String(item.skills || "")
-                        .split(",")
-                        .map(skill => skill.trim())
-                        .filter(Boolean),
-                mode: item.mode,
-                duration: Number.isNaN(durationNumber) ? 0 : durationNumber,
-                durationText: durationText,
-                stipend: null,
-                description: item.description || "No description provided."
-            };
-        });
-
-        internships = [...sampleInternships, ...companyInternships];
-
-        searchInternships();
-
+        await prefillStudentProfile();
+        await searchInternships();
     } catch (error) {
         console.error("Internship loading error:", error);
-
-        internships = [...sampleInternships];
-        searchInternships();
-
-        resultCount.textContent =
-            "Showing sample internships. " + error.message;
+        resultCount.textContent = "Error loading internships: " + error.message;
+        noResults.hidden = false;
     }
 }
 
 // DISPLAY INTERNSHIP CARDS
-function displayInternships(data) {
-
+function displayInternships(data, meta) {
     internshipList.innerHTML = "";
 
-    resultCount.textContent =
-        data.length + (data.length === 1
-            ? " internship found"
-            : " internships found");
+    const countText = data.length + (data.length === 1 ? " internship found" : " internships found");
+    const dedupNote = meta && meta.duplicatesRemoved
+        ? ` • ${meta.duplicatesRemoved} duplicate(s) removed by Engine 2`
+        : "";
+    resultCount.textContent = countText + dedupNote;
 
     noResults.hidden = data.length !== 0;
 
     data.forEach(internship => {
-
         const card = document.createElement("div");
         card.className = "internship-card";
 
-        const durationDisplay =
-            internship.durationText || `${internship.duration} Months`;
+        const durationDisplay = internship.durationText || (internship.duration ? `${internship.duration} Months` : "Flexible");
+        const stipendDisplay = formatStipend(internship.stipend, internship.stipendCurrency);
+        const deadlineDisplay = internship.deadline ? `Closes: ${internship.deadline}` : "Rolling deadline";
+        const locationDisplay = internship.location || "Location unspecified";
+        const modeDisplay = internship.mode || "Mode flexible";
 
-        const stipendDisplay =
-            internship.stipend === null
-                ? "Not specified"
-                : `₹${internship.stipend.toLocaleString("en-IN")} / month`;
+        const scoreBadge = typeof internship.score === "number" && internship.score > 0
+            ? `<span style="background:#dbeafe; color:#1d4ed8; font-weight:bold; padding:5px 10px; border-radius:20px; font-size:13px; white-space:nowrap; height:fit-content;">${internship.score}% Match</span>`
+            : "";
+
+        const partsSummary = Array.isArray(internship.parts) && internship.parts.length
+            ? `<p style="font-size:12px; color:#64748b; margin:6px 0 10px;">Rank factors: ${internship.parts.map(p => `${p.name} ${Math.round(p.value * 100)}%`).join(" · ")}</p>`
+            : "";
 
         card.innerHTML = `
             <div class="card-top">
                 <div>
-                    <h3>${internship.role}</h3>
-                    <p class="company">${internship.company}</p>
+                    <h3>${internship.title || internship.role}</h3>
+                    <p class="company">${internship.company}${internship.category ? ` • ${internship.category}` : ""}</p>
                 </div>
+                ${scoreBadge}
             </div>
 
             <div class="internship-info">
-                <span>📍 ${internship.location}</span>
-                <span>💼 ${internship.mode}</span>
+                <span>📍 ${locationDisplay}</span>
+                <span>💼 ${modeDisplay}</span>
                 <span>⏳ ${durationDisplay}</span>
+                <span>📅 ${deadlineDisplay}</span>
             </div>
 
             <div class="tag-container">
-                ${internship.skills.map(skill =>
-                    `<span class="tag">${skill}</span>`
-                ).join("")}
+                ${(internship.skills || []).map(skill => `<span class="tag">${skill}</span>`).join("")}
             </div>
+
+            ${partsSummary}
 
             <p class="stipend">${stipendDisplay}</p>
 
@@ -204,113 +168,106 @@ function displayInternships(data) {
     });
 }
 
-// SEARCH AND FILTER FUNCTION
-function searchInternships() {
+// SEARCH, FILTER & RANK USING ENGINE 2
+async function searchInternships() {
+    const userSkills = userSkillsInput.value
+        .split(",")
+        .map(s => s.trim())
+        .filter(Boolean);
 
-    const keyword = searchInput.value.trim().toLowerCase();
-    const role = roleFilter.value;
-    const location = locationFilter.value;
-    const skill = skillFilter.value;
-    const mode = modeFilter.value;
-    const duration = durationFilter.value;
-
-    let filtered = internships.filter(internship => {
-
-        const searchText = [
-            internship.role,
-            internship.company,
-            internship.location,
-            internship.description,
-            ...internship.skills
-        ].join(" ").toLowerCase();
-
-        const matchesKeyword = searchText.includes(keyword);
-        const matchesRole = !role || internship.role === role;
-        const matchesLocation = !location || internship.location === location;
-        const matchesSkill = !skill || internship.skills.includes(skill);
-        const matchesMode = !mode || internship.mode === mode;
-
-        const matchesDuration =
-            !duration || internship.duration === Number(duration);
-
-        return matchesKeyword &&
-            matchesRole &&
-            matchesLocation &&
-            matchesSkill &&
-            matchesMode &&
-            matchesDuration;
-    });
-
-    // SORTING
-    if (sortFilter.value === "stipend") {
-        filtered.sort((a, b) =>
-            (b.stipend || 0) - (a.stipend || 0)
-        );
+    if (skillFilter.value && !userSkills.some(s => s.toLowerCase() === skillFilter.value.toLowerCase())) {
+        userSkills.push(skillFilter.value);
     }
 
-    if (sortFilter.value === "duration") {
-        filtered.sort((a, b) => a.duration - b.duration);
+    const query = {
+        keyword: searchInput.value.trim(),
+        role: roleFilter.value,
+        skills: userSkills,
+        skill: skillFilter.value,
+        location: locationFilter.value,
+        mode: modeFilter.value,
+        duration: durationFilter.value ? Number(durationFilter.value) : 0,
+        strict: strictFilter.checked,
+        sort: sortFilter.value || "score"
+    };
+
+    // Primary path: run Engine 2 directly in browser if loaded
+    if (window.Engine2 && typeof window.Engine2.evaluateAndRank === "function") {
+        let filteredRecords = internships;
+        // Always enforce explicit single-skill dropdown filter even when soft-ranking location/mode
+        if (query.skill) {
+            const targetSkill = query.skill.toLowerCase();
+            filteredRecords = internships.filter(it =>
+                (it.skills || []).some(s => s.toLowerCase() === targetSkill)
+            );
+        }
+        const evaluated = window.Engine2.evaluateAndRank(filteredRecords, query);
+        displayInternships(evaluated.results, evaluated);
+        return;
     }
 
-    displayInternships(filtered);
+    // Backup path: ask Flask to execute Engine 2 server-side
+    try {
+        const response = await fetch(`${API_URL}/api/internships/search`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "include",
+            body: JSON.stringify(query)
+        });
+        const data = await response.json();
+        displayInternships(data.internships || [], data);
+    } catch (err) {
+        console.error("Search error:", err);
+        displayInternships([], {});
+    }
 }
 
-// SEARCH BUTTON
-document.getElementById("searchBtn")
-    .addEventListener("click", searchInternships);
-
-// ENTER KEY SEARCH
-searchInput.addEventListener("keydown", function(event) {
+// EVENT LISTENERS
+document.getElementById("searchBtn").addEventListener("click", searchInternships);
+searchInput.addEventListener("keydown", function (event) {
     if (event.key === "Enter") {
         searchInternships();
     }
 });
-
-// APPLY FILTERS
-document.getElementById("applyBtn")
-    .addEventListener("click", searchInternships);
-
-// SORTING
+document.getElementById("applyBtn").addEventListener("click", searchInternships);
 sortFilter.addEventListener("change", searchInternships);
+strictFilter.addEventListener("change", searchInternships);
 
-// VIEW DETAILS
-internshipList.addEventListener("click", function(event) {
-
+// VIEW DETAILS MODAL
+internshipList.addEventListener("click", function (event) {
     const button = event.target.closest(".view-btn");
-
     if (!button) return;
 
     const id = button.dataset.id;
-
-    const internship = internships.find(
-        item => String(item.id) === id
-    );
-
+    const internship = internships.find(item => String(item.id) === String(id));
     if (!internship) return;
 
-    const stipendDisplay =
-        internship.stipend === null
-            ? "Not specified"
-            : `₹${internship.stipend.toLocaleString("en-IN")} / month`;
+    const stipendDisplay = formatStipend(internship.stipend, internship.stipendCurrency);
+    const durationDisplay = internship.durationText || (internship.duration ? `${internship.duration} Months` : "Flexible");
+    const deadlineDisplay = internship.deadline || "Rolling / Not specified";
 
-    const durationDisplay =
-        internship.durationText || `${internship.duration} Months`;
+    const externalLinkHtml = internship.url
+        ? `<p><strong>Official Posting:</strong> <a href="${internship.url}" target="_blank" rel="noopener noreferrer">${internship.url}</a></p>`
+        : "";
 
     modalDetails.innerHTML = `
-        <h2>${internship.role}</h2>
+        <h2>${internship.title || internship.role}</h2>
 
         <p><strong>Company:</strong> ${internship.company}</p>
-        <p><strong>Location:</strong> ${internship.location}</p>
-        <p><strong>Work Mode:</strong> ${internship.mode}</p>
+        <p><strong>Category:</strong> ${internship.category || "General"}</p>
+        <p><strong>Location:</strong> ${internship.location || "Unspecified"}</p>
+        <p><strong>Work Mode:</strong> ${internship.mode || "Flexible"}</p>
         <p><strong>Duration:</strong> ${durationDisplay}</p>
         <p><strong>Stipend:</strong> ${stipendDisplay}</p>
-        <p><strong>Required Skills:</strong> ${internship.skills.join(", ")}</p>
+        <p><strong>Deadline:</strong> ${deadlineDisplay}</p>
+        <p><strong>Source:</strong> ${internship.sourceName || "Internal Portal"}</p>
+        <p><strong>Skills:</strong> ${(internship.skills || []).join(", ") || "Not specified"}</p>
+        ${externalLinkHtml}
 
         <p><strong>Description:</strong><br>
         ${internship.description}</p>
 
-        <button id="applyNowBtn" class="view-btn"
-            data-id="${internship.id}">
+        <button id="applyNowBtn" class="view-btn" data-id="${internship.id}">
             Apply Now
         </button>
 
@@ -321,42 +278,40 @@ internshipList.addEventListener("click", function(event) {
 });
 
 // APPLY NOW - SEND APPLICATION TO FLASK
-modalDetails.addEventListener("click", async function(event) {
-
+modalDetails.addEventListener("click", async function (event) {
     const button = event.target.closest("#applyNowBtn");
-
     if (!button) return;
 
     const id = button.dataset.id;
-
-    const internship = internships.find(
-        item => String(item.id) === id
-    );
-
+    const internship = internships.find(item => String(item.id) === String(id));
     if (!internship) return;
 
     const message = document.getElementById("applyMessage");
-
     button.disabled = true;
     button.textContent = "Submitting...";
 
     try {
-
         const response = await fetch(`${API_URL}/api/applications`, {
             method: "POST",
             credentials: "include",
-            headers: {
-                "Content-Type": "application/json"
-            },
+            headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-                internship_id: internship.id,
-                role: internship.role,
+                internship_id: String(internship.id),
+                role: internship.title || internship.role,
                 company: internship.company,
-                location: internship.location
+                location: internship.location || "Remote"
             })
         });
 
         const data = await response.json();
+
+        if (response.status === 401 || response.status === 403) {
+            message.innerHTML = `Please <a href="/login.html" style="color:#2563eb; font-weight:bold;">login as a student</a> to apply.`;
+            message.style.color = "red";
+            button.disabled = false;
+            button.textContent = "Apply Now";
+            return;
+        }
 
         if (!response.ok) {
             throw new Error(data.message || "Application failed.");
@@ -365,9 +320,7 @@ modalDetails.addEventListener("click", async function(event) {
         message.textContent = data.message;
         message.style.color = "green";
         button.textContent = "Applied Successfully";
-
     } catch (error) {
-
         message.textContent = error.message;
         message.style.color = "red";
         button.disabled = false;
@@ -376,32 +329,29 @@ modalDetails.addEventListener("click", async function(event) {
 });
 
 // CLOSE MODAL
-document.getElementById("closeModal")
-    .addEventListener("click", function() {
-        detailsModal.hidden = true;
-    });
-
-// CLOSE MODAL OUTSIDE CLICK
-detailsModal.addEventListener("click", function(event) {
+document.getElementById("closeModal").addEventListener("click", function () {
+    detailsModal.hidden = true;
+});
+detailsModal.addEventListener("click", function (event) {
     if (event.target === detailsModal) {
         detailsModal.hidden = true;
     }
 });
 
 // RESET FILTERS
-document.getElementById("resetBtn")
-    .addEventListener("click", function() {
+document.getElementById("resetBtn").addEventListener("click", function () {
+    searchInput.value = "";
+    userSkillsInput.value = "";
+    roleFilter.value = "";
+    locationFilter.value = "";
+    skillFilter.value = "";
+    modeFilter.value = "";
+    durationFilter.value = "";
+    strictFilter.checked = true;
+    sortFilter.value = "score";
+    searchInternships();
+});
 
-        searchInput.value = "";
-        roleFilter.value = "";
-        locationFilter.value = "";
-        skillFilter.value = "";
-        modeFilter.value = "";
-        durationFilter.value = "";
-        sortFilter.value = "default";
-
-        searchInternships();
-    });
-
-// LOAD INTERNSHIPS WHEN PAGE OPENS
+// INITIALIZE PAGE
+applyInitialUrlParams();
 loadInternships();
